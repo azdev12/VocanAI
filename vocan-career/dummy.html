@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocan Career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0b;
+  --bg2:#111114;
+  --bg3:#18181d;
+  --bg4:#222228;
+  --border:#ffffff10;
+  --border2:#ffffff1c;
+  --border3:#ffffff2a;
+  --text:#f0eff4;
+  --text2:#9d9ab6;
+  --text3:#56546a;
+  --accent:#7c6af7;
+  --accent2:#a394f9;
+  --accent-bg:#7c6af710;
+  --accent-border:#7c6af72e;
+  --green:#34d399;
+  --green-bg:#34d39912;
+  --green-border:#34d39928;
+  --amber:#f59e0b;
+  --amber-bg:#f59e0b10;
+  --amber-border:#f59e0b28;
+  --red:#f87171;
+  --red-bg:#f8717110;
+  --red-border:#f8717128;
+  --font-serif:'Instrument Serif',Georgia,serif;
+  --font-sans:'DM Sans',system-ui,sans-serif;
+  --r:10px;
+  --r2:14px;
+  --r3:18px;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.6;overflow:hidden}
+
+/* Layout */
+#app{display:flex;flex-direction:column;height:100vh;max-width:800px;margin:0 auto}
+
+/* Header */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:0.5px solid var(--border2);flex-shrink:0;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-mark{width:30px;height:30px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;font-family:var(--font-serif);font-style:italic}
+.logo-name{font-size:15px;font-weight:500;letter-spacing:-0.4px}
+.logo-name em{color:var(--text2);font-style:normal;font-weight:300}
+.badge{font-size:11px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--accent-border);color:var(--accent2);background:var(--accent-bg);letter-spacing:0.2px}
+
+/* Stage bar */
+.stages{display:flex;gap:0;padding:10px 22px;flex-shrink:0;border-bottom:0.5px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.stages::-webkit-scrollbar{display:none}
+.stage{font-size:11px;padding:5px 12px;border-radius:20px;white-space:nowrap;color:var(--text3);letter-spacing:0.3px;border:0.5px solid transparent;transition:all 0.2s;display:flex;align-items:center;gap:5px}
+.stage.active{color:var(--accent2);background:var(--accent-bg);border-color:var(--accent-border)}
+.stage.done{color:var(--green);background:var(--green-bg);border-color:var(--green-border)}
+.stage-arrow{color:var(--text3);font-size:11px;margin:0 2px}
+
+/* Chat area */
+.chat{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:var(--bg4) transparent}
+.chat::-webkit-scrollbar{width:3px}
+.chat::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+
+/* Message rows */
+.row{display:flex;gap:10px;animation:up 0.25s ease}
+.row.u{flex-direction:row-reverse}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.av{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;margin-top:1px}
+.av.ai{background:var(--accent-bg);border:0.5px solid var(--accent-border);color:var(--accent2)}
+.av.u{background:var(--bg4);border:0.5px solid var(--border2);color:var(--text2)}
+.bub{max-width:88%;padding:11px 15px;border-radius:var(--r3);font-size:14px;line-height:1.65}
+.bub.ai{background:var(--bg2);border:0.5px solid var(--border2);border-bottom-left-radius:4px;color:var(--text)}
+.bub.u{background:var(--bg3);border:0.5px solid var(--border2);border-bottom-right-radius:4px;color:var(--text2)}
+.bub p+p{margin-top:7px}
+.bub strong{color:var(--text);font-weight:500}
+.bub em{color:var(--text2);font-style:italic}
+
+/* Dots */
+.dots{display:flex;gap:4px;padding:2px 0}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--text3);animation:pulse 1.4s ease infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+
+/* Welcome */
+.welcome{padding:28px 4px 4px;text-align:center}
+.welcome h1{font-family:var(--font-serif);font-size:30px;color:var(--text);line-height:1.2;margin-bottom:8px;font-style:italic}
+.welcome p{font-size:13px;color:var(--text2);max-width:420px;margin:0 auto 18px;line-height:1.6}
+.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.chip{font-size:12px;padding:6px 13px;border:0.5px solid var(--border2);border-radius:20px;cursor:pointer;color:var(--text2);background:var(--bg2);transition:all .15s;font-family:var(--font-sans)}
+.chip:hover{border-color:var(--accent-border);color:var(--accent2);background:var(--accent-bg)}
+
+/* Quiz inline */
+.quiz-wrap{margin-top:10px}
+.q-prog{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.q-bar{flex:1;height:2px;background:var(--bg4);border-radius:2px}
+.q-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s ease}
+.q-num{font-size:11px;color:var(--text3);white-space:nowrap;letter-spacing:.3px}
+.q-text{font-family:var(--font-serif);font-style:italic;font-size:16px;color:var(--text);margin-bottom:12px;line-height:1.45}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.q-opt{padding:10px 13px;border:0.5px solid var(--border2);border-radius:var(--r);cursor:pointer;font-size:13px;color:var(--text2);background:var(--bg3);transition:all .15s;text-align:left;font-family:var(--font-sans);line-height:1.4}
+.q-opt:hover{border-color:var(--accent-border);color:var(--text);background:var(--accent-bg)}
+.q-opt.sel{border-color:var(--accent);color:var(--accent2);background:var(--accent-bg)}
+.q-next{margin-top:11px;padding:8px 18px;background:var(--accent);border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);transition:opacity .15s;display:none;align-items:center;gap:5px}
+.q-next:hover{opacity:.85}
+.q-next.show{display:inline-flex}
+
+/* Career card */
+.ccard{border:0.5px solid var(--border2);border-radius:var(--r2);overflow:hidden;background:var(--bg2);margin-top:8px}
+.ccard-head{padding:18px 18px 14px;border-bottom:0.5px solid var(--border)}
+.c-emoji{font-size:28px;margin-bottom:10px;display:block}
+.c-name{font-family:var(--font-serif);font-size:24px;color:var(--text);line-height:1.2;margin-bottom:8px}
+.c-tags{display:flex;gap:7px;flex-wrap:wrap}
+.ctag{font-size:11px;padding:3px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:3px;border:0.5px solid}
+.ctag.scope{color:var(--green);background:var(--green-bg);border-color:var(--green-border)}
+.ctag.sal{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-border)}
+.ccard-body{padding:15px 18px;display:flex;flex-direction:column;gap:14px}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sc{background:var(--bg3);border-radius:var(--r);padding:11px 12px;border:0.5px solid var(--border)}
+.sc-num{font-size:22px;font-family:var(--font-serif);color:var(--text);line-height:1}
+.sc-num sup{font-size:13px;color:var(--text3);font-family:var(--font-sans);font-style:normal}
+.sc-lbl{font-size:10px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.4px}
+.sc-bar{height:2px;background:var(--bg4);border-radius:2px;margin-top:7px}
+.sc-fill{height:100%;border-radius:2px;transition:width 1s ease}
+.csec-title{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:7px}
+.why-ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.why-ul li{font-size:13px;color:var(--text2);display:flex;align-items:flex-start;gap:6px}
+.why-ul li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px}
+.qual-pills{display:flex;flex-wrap:wrap;gap:5px}
+.qpill{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--bg3);border:0.5px solid var(--border2);color:var(--text2)}
+.ccard-foot{padding:13px 18px;border-top:0.5px solid var(--border);display:flex;gap:7px}
+.btn-main{flex:1;padding:10px;background:var(--accent);border:none;border-radius:var(--r);color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s}
+.btn-main:hover{opacity:.85}
+.btn-main.done{background:var(--green-bg);color:var(--green);border:0.5px solid var(--green-border);pointer-events:none}
+.btn-sec{padding:10px 13px;background:transparent;border:0.5px solid var(--border2);border-radius:var(--r);color:var(--text2);font-size:13px;cursor:pointer;font-family:var(--font-sans);transition:all .15s;display:flex;align-items:center;justify-content:center}
+.btn-sec:hover{background:var(--bg3);border-color:var(--border3)}
+
+/* Roadmap */
+.rm-wrap{margin-top:6px}
+.step{display:flex;gap:13px;position:relative}
+.step:not(:last-child) .sline{position:absolute;left:14px;top:29px;bottom:-6px;width:1px;background:var(--border2)}
+.sicon{width:30px;height:30px;border-radius:50%;border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;background:var(--bg2);position:relative;z-index:1;transition:all .3s;cursor:pointer}
+.sicon.done{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.sicon.active{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent2)}
+.sicon.locked{color:var(--text3)}
+.scontent{flex:1;padding:3px 0 18px}
+.sname{font-size:14px;font-weight:500;color:var(--text)}
+.sdesc{font-size:12px;color:var(--text3);margin-top:2px}
+.sstatus{display:inline-flex;align-items:center;gap:4px;font-size:11px;margin-top:5px}
+.sstatus.ds{color:var(--green)}.sstatus.as{color:var(--accent2)}.sstatus.ls{color:var(--text3)}
+.cbtn{margin-top:7px;padding:6px 13px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:8px;color:var(--text2);font-size:12px;cursor:pointer;font-family:var(--font-sans);transition:all .15s;display:inline-flex;align-items:center;gap:4px}
+.cbtn:hover{border-color:var(--accent-border);color:var(--accent2);background:var(--accent-bg)}
+
+/* Verify quiz */
+.vblock{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r2);padding:15px;margin-top:6px}
+.vtitle{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:11px;display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.5px}
+.vq{font-size:14px;color:var(--text);margin-bottom:10px;line-height:1.5;font-family:var(--font-serif);font-style:italic}
+.vopts{display:flex;flex-direction:column;gap:5px}
+.vopt{padding:9px 12px;border:0.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;color:var(--text2);background:var(--bg2);transition:all .15s;text-align:left;font-family:var(--font-sans)}
+.vopt:hover{border-color:var(--accent-border);color:var(--text);background:var(--accent-bg)}
+.vopt.sel{border-color:var(--accent);color:var(--accent2)}
+.vopt.correct{border-color:var(--green-border);color:var(--green);background:var(--green-bg);pointer-events:none}
+.vopt.wrong{border-color:var(--red-border);color:var(--red);background:var(--red-bg);pointer-events:none}
+.rbanner{margin-top:11px;padding:11px 13px;border-radius:var(--r);font-size:13px;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.rbanner.pass{background:var(--green-bg);border:0.5px solid var(--green-border);color:var(--green)}
+.rbanner.fail{background:var(--red-bg);border:0.5px solid var(--red-border);color:var(--red)}
+.rbanner strong{color:inherit;font-weight:500}
+.abtn{margin-top:9px;padding:7px 15px;border:none;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-sans);display:inline-flex;align-items:center;gap:5px;transition:opacity .15s}
+.abtn.go{background:var(--accent);color:#fff}
+.abtn.go:hover{opacity:.85}
+.abtn.study{background:var(--amber-bg);color:var(--amber);border:0.5px solid var(--amber-border)}
+.abtn.study:hover{opacity:.75}
+
+/* Input */
+.iarea{padding:14px 22px 18px;flex-shrink:0;border-top:0.5px solid var(--border2)}
+.iwrap{display:flex;align-items:flex-end;gap:7px;background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--r3);padding:8px 11px;transition:border-color .15s}
+.iwrap:focus-within{border-color:var(--accent-border)}
+textarea{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:var(--font-sans);font-size:14px;resize:none;line-height:1.5;max-height:110px;min-height:22px}
+textarea::placeholder{color:var(--text3)}
+.sbtn{width:30px;height:30px;border-radius:8px;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:15px;transition:opacity .15s}
+.sbtn:hover{opacity:.85}
+.sbtn:disabled{opacity:.25;cursor:not-allowed}
+.ihint{font-size:11px;color:var(--text3);margin-top:7px;text-align:center;letter-spacing:.2px}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- Header -->
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-mark">V</div>
+      <div class="logo-name">Vocan <em>Career</em></div>
+    </div>
+    <span class="badge">MVP Demo</span>
+  </div>
+
+  <!-- Stage bar -->
+  <div class="stages" id="stages">
+    <div class="stage active" id="s-chat"><i class="ti ti-message-2" style="font-size:12px"></i>Conversation</div>
+    <span class="stage-arrow">›</span>
+    <div class="stage" id="s-quiz"><i class="ti ti-clipboard-list" style="font-size:12px"></i>Assessment</div>
+    <span class="stage-arrow">›</span>
+    <div class="stage" id="s-career"><i class="ti ti-star" style="font-size:12px"></i>Career Match</div>
+    <span class="stage-arrow">›</span>
+    <div class="stage" id="s-roadmap"><i class="ti ti-route" style="font-size:12px"></i>Roadmap</div>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat" id="chat">
+    <div class="welcome">
+      <h1>Discover your career path</h1>
+      <p>Tell me about yourself — your interests, skills, and what excites you. I'll find the best career match and build your learning roadmap.</p>
+      <div class="chips">
+        <div class="chip" onclick="sq('I love coding and building software products')">💻 I love coding</div>
+        <div class="chip" onclick="sq('I enjoy working with data, finding patterns and insights')">📊 Data &amp; analytics</div>
+        <div class="chip" onclick="sq('I am creative and enjoy design and visual storytelling')">🎨 Design &amp; creativity</div>
+        <div class="chip" onclick="sq('I like business strategy and leading teams')">🚀 Business &amp; leadership</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="iarea">
+    <div class="iwrap">
+      <textarea id="inp" placeholder="Tell me about your interests, skills, or goals..." rows="1"></textarea>
+      <button class="sbtn" id="sbtn" onclick="send()"><i class="ti ti-arrow-up"></i></button>
+    </div>
+    <div class="ihint">Vocan Career · Powered by AI · API-ready for FastAPI + Gemini backend</div>
+  </div>
+</div>
+
+<script>
+/* ─── State ─────────────────────────────── */
+const S={
+  stage:'idle',
+  busy:false,
+  questions:[],
+  currentQ:0,
+  answers:{},
+  selectedCareer:null,
+  roadmap:null,
+  verifyStep:null,
+  quizContainer:null,
+};
+
+/* ─── DOM helpers ────────────────────────── */
+const chat=document.getElementById('chat');
+const inp=document.getElementById('inp');
+const sbtn=document.getElementById('sbtn');
+
+inp.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+
+function scrollBot(){setTimeout(()=>chat.scrollTo({top:chat.scrollHeight,behavior:'smooth'}),40)}
+
+function setStage(id){
+  ['chat','quiz','career','roadmap'].forEach(k=>{
+    const el=document.getElementById('s-'+k);
+    if(!el)return;
+    const done=el.classList.contains('done');
+    if(!done)el.className='stage'+(k===id?' active':'');
+  });
+}
+function doneStage(id){const el=document.getElementById('s-'+id);if(el)el.className='stage done';}
+
+function msgRow(html,who,id){
+  const r=document.createElement('div');
+  r.className='row'+(who==='u'?' u':'');
+  if(id)r.id=id;
+  const av=document.createElement('div');
+  av.className='av '+(who==='u'?'u':'ai');
+  av.textContent=who==='u'?'U':'V';
+  const b=document.createElement('div');
+  b.className='bub '+(who==='u'?'u':'ai');
+  b.innerHTML=html;
+  if(who==='u'){r.appendChild(b);r.appendChild(av);}else{r.appendChild(av);r.appendChild(b);}
+  chat.appendChild(r);scrollBot();
+  return b;
+}
+
+function showThinking(){
+  const r=document.createElement('div');r.className='row';r.id='thinking';
+  const av=document.createElement('div');av.className='av ai';av.textContent='V';
+  const b=document.createElement('div');b.className='bub ai';
+  b.innerHTML='<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+  r.appendChild(av);r.appendChild(b);chat.appendChild(r);scrollBot();
+}
+function hideThinking(){const t=document.getElementById('thinking');if(t)t.remove();}
+
+async function type(el,text,d=11){
+  el.textContent='';
+  for(let i=0;i<text.length;i++){el.textContent+=text[i];if(i%4===0)scrollBot();await wait(d);}
+}
+
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+
+function sq(txt){inp.value=txt;send();}
+
+/* ─── Send ───────────────────────────────── */
+async function send(){
+  const txt=inp.value.trim();
+  if(!txt||S.busy)return;
+  inp.value='';inp.style.height='auto';
+  S.busy=true;sbtn.disabled=true;
+
+  msgRow(txt,'u');
+
+  if(S.stage==='idle'||S.stage==='chat'){
+    await flowAssessment(txt);
+  } else {
+    showThinking();await wait(700);hideThinking();
+    msgRow('<p>You can mark roadmap steps complete as you progress through your learning. Each step will be verified before unlocking the next.</p>','ai');
+  }
+
+  S.busy=false;sbtn.disabled=false;
+}
+
+/* ─── Assessment flow ────────────────────── */
+async function flowAssessment(userMsg){
+  showThinking();await wait(950);hideThinking();
+  S.stage='quiz';setStage('quiz');
+
+  const r=document.createElement('div');r.className='row';
+  const av=document.createElement('div');av.className='av ai';av.textContent='V';
+  const b=document.createElement('div');b.className='bub ai';
+  r.appendChild(av);r.appendChild(b);chat.appendChild(r);
+
+  const intro=document.createElement('p');b.appendChild(intro);
+  await type(intro,"Perfect — I'll run a quick career assessment. Just 4 questions to find your ideal path.",10);
+
+  await wait(200);
+
+  S.questions=[
+    {id:'q1',text:'What type of work excites you most?',opts:['Coding & Engineering','Data & Analytics','Design & UX','Strategy & Management']},
+    {id:'q2',text:'How do you prefer to solve problems?',opts:['Write code & automate','Analyze data & models','Sketch & prototype','Plan & coordinate']},
+    {id:'q3',text:'What motivates you in a career?',opts:['Building products people use','Discovering insights from data','Creating beautiful experiences','Leading teams to success']},
+    {id:'q4',text:'What is your current experience level?',opts:['Beginner — just starting','Learner — some knowledge','Intermediate — hands-on work','Advanced — professional']},
+  ];
+  S.currentQ=0;S.answers={};S.quizContainer=b;
+  renderQ(b);
+}
+
+function renderQ(container){
+  const old=container.querySelector('.quiz-wrap');if(old)old.remove();
+  const q=S.questions[S.currentQ];
+  const pct=Math.round((S.currentQ/S.questions.length)*100);
+  const wrap=document.createElement('div');wrap.className='quiz-wrap';
+  wrap.innerHTML=`
+    <div class="q-prog">
+      <div class="q-bar"><div class="q-fill" style="width:${pct}%"></div></div>
+      <span class="q-num">${S.currentQ+1} / ${S.questions.length}</span>
+    </div>
+    <div class="q-text">${q.text}</div>
+    <div class="q-opts">${q.opts.map(o=>`<button class="q-opt" onclick="pickOpt(this,'${q.id}','${o}')">${o}</button>`).join('')}</div>
+    <button class="q-next" id="qnext" onclick="nextQ()"><span>Continue</span><i class="ti ti-arrow-right"></i></button>`;
+  container.appendChild(wrap);scrollBot();
+}
+
+function pickOpt(el,qid,val){
+  el.closest('.q-opts').querySelectorAll('.q-opt').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  S.answers[qid]=val;
+  const nb=el.closest('.bub').querySelector('#qnext');if(nb)nb.classList.add('show');
+}
+
+async function nextQ(){
+  S.currentQ++;
+  const container=S.quizContainer;
+  const fill=container.querySelector('.q-fill');
+  if(fill)fill.style.width=Math.round((S.currentQ/S.questions.length)*100)+'%';
+
+  if(S.currentQ>=S.questions.length){await submitQ(container);return;}
+
+  const q=S.questions[S.currentQ];
+  const wrap=container.querySelector('.quiz-wrap');
+  wrap.querySelector('.q-text').textContent=q.text;
+  wrap.querySelector('.q-num').textContent=`${S.currentQ+1} / ${S.questions.length}`;
+  wrap.querySelector('.q-opts').innerHTML=q.opts.map(o=>`<button class="q-opt" onclick="pickOpt(this,'${q.id}','${o}')">${o}</button>`).join('');
+  const nb=wrap.querySelector('#qnext');nb.classList.remove('show');
+  scrollBot();
+}
+
+async function submitQ(container){
+  const wrap=container.querySelector('.quiz-wrap');
+  wrap.innerHTML='<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+  scrollBot();await wait(1700);
+  wrap.remove();
+
+  doneStage('quiz');setStage('career');
+
+  const career=matchCareer(S.answers);
+  S.selectedCareer=career;
+
+  const p=document.createElement('p');
+  p.textContent='Based on your responses, I found your ideal match. Here\'s your AI-generated career report:';
+  container.appendChild(p);
+  await wait(180);
+  renderCareerCard(container,career);
+}
+
+/* ─── Career matching ────────────────────── */
+function matchCareer(a){
+  const v=Object.values(a).join(' ');
+  if(/Coding|Engineering|automate|Building products/i.test(v))
+    return{name:'AI Engineer',emoji:'🤖',suit:88,skill:72,iready:58,salary:'₹6L – ₹25L+',scope:'Very High',why:['Strong logical & systems thinking','Loves building and automating things','High curiosity for AI/ML trends','Among the highest-demand roles globally'],quals:['Python','Machine Learning','Deep Learning','System Design','MLOps']};
+  if(/Data|Analytics|Analyze|insights/i.test(v))
+    return{name:'Data Scientist',emoji:'📊',suit:85,skill:68,iready:54,salary:'₹5L – ₹20L+',scope:'High',why:['Analytical, pattern-seeking mindset','Comfort with ambiguity and hypotheses','Enjoys turning numbers into narratives','Valuable across every industry'],quals:['Python','SQL','Statistics','Machine Learning','Visualization']};
+  if(/Design|UX|Sketch|beautiful/i.test(v))
+    return{name:'Product Designer',emoji:'🎨',suit:82,skill:70,iready:62,salary:'₹4L – ₹18L+',scope:'High',why:['Strong visual and spatial thinking','Deep empathy for users','Ability to translate ideas into interfaces','Growing demand in product-led companies'],quals:['Figma','UX Research','Prototyping','Design Systems','Motion Design']};
+  return{name:'Product Manager',emoji:'🚀',suit:80,skill:74,iready:60,salary:'₹8L – ₹28L+',scope:'Very High',why:['Strategic big-picture thinker','Natural at coordinating people','Business-product blend intuition','Communication and leadership strength'],quals:['Product Strategy','Agile/Scrum','Data Analysis','Roadmapping','Stakeholder Mgmt']};
+}
+
+function renderCareerCard(container,c){
+  const card=document.createElement('div');card.className='ccard';
+  card.innerHTML=`
+    <div class="ccard-head">
+      <span class="c-emoji">${c.emoji}</span>
+      <div class="c-name">${c.name}</div>
+      <div class="c-tags">
+        <span class="ctag scope"><i class="ti ti-trending-up" style="font-size:11px"></i>${c.scope} Scope</span>
+        <span class="ctag sal"><i class="ti ti-currency-rupee" style="font-size:11px"></i>${c.salary}</span>
+      </div>
+    </div>
+    <div class="ccard-body">
+      <div class="scores">
+        <div class="sc"><div class="sc-num">${c.suit}<sup>%</sup></div><div class="sc-lbl">Suitability</div><div class="sc-bar"><div class="sc-fill" style="width:0%;background:var(--accent)" data-to="${c.suit}"></div></div></div>
+        <div class="sc"><div class="sc-num">${c.skill}<sup>%</sup></div><div class="sc-lbl">Skill Ready</div><div class="sc-bar"><div class="sc-fill" style="width:0%;background:var(--green)" data-to="${c.skill}"></div></div></div>
+        <div class="sc"><div class="sc-num">${c.iready}<sup>%</sup></div><div class="sc-lbl">Interview Ready</div><div class="sc-bar"><div class="sc-fill" style="width:0%;background:var(--amber)" data-to="${c.iready}"></div></div></div>
+      </div>
+      <div>
+        <div class="csec-title">Why this career fits you</div>
+        <ul class="why-ul">${c.why.map(w=>`<li>${w}</li>`).join('')}</ul>
+      </div>
+      <div>
+        <div class="csec-title">Skills to build</div>
+        <div class="qual-pills">${c.quals.map(q=>`<span class="qpill">${q}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="ccard-foot">
+      <button class="btn-main" id="startPathBtn" onclick="startPath(this)"><i class="ti ti-rocket"></i> Start this path</button>
+      <button class="btn-sec" onclick="reassess()" title="Redo assessment"><i class="ti ti-refresh" style="font-size:14px"></i></button>
+    </div>`;
+  container.appendChild(card);
+  setTimeout(()=>card.querySelectorAll('.sc-fill').forEach(f=>f.style.width=f.dataset.to+'%'),80);
+  scrollBot();
+}
+
+function startPath(btn){
+  btn.id='';btn.className='btn-main done';btn.innerHTML='<i class="ti ti-check"></i> Path selected';
+  doneStage('career');
+  setTimeout(()=>{
+    showThinking();
+    setTimeout(()=>{
+      hideThinking();
+      S.roadmap=getRoadmap(S.selectedCareer.name);
+      const r=document.createElement('div');r.className='row';
+      const av=document.createElement('div');av.className='av ai';av.textContent='V';
+      const b=document.createElement('div');b.className='bub ai';
+      r.appendChild(av);r.appendChild(b);chat.appendChild(r);
+      const hd=document.createElement('p');
+      hd.innerHTML=`Your <strong>${S.selectedCareer.name}</strong> roadmap is ready. Complete each skill step — you'll take a quick verification quiz before unlocking the next. Pass it and you go straight to <em>Vocan Interview</em>; need more practice and you'll be routed to <em>Vocan Study</em>.`;
+      b.appendChild(hd);
+      renderRoadmap(b,S.roadmap);
+      setStage('roadmap');S.stage='roadmap';scrollBot();
+    },1100);
+  },400);
+}
+
+function reassess(){
+  S.stage='idle';S.currentQ=0;S.answers={};
+  msgRow('Let me try the assessment again.','u');
+  setTimeout(()=>flowAssessment(''),300);
+}
+
+/* ─── Roadmap data ───────────────────────── */
+function getRoadmap(career){
+  const maps={
+    'AI Engineer':[
+      {id:'python',title:'Python Fundamentals',desc:'Variables, data types, loops, functions, OOP basics',status:'pending'},
+      {id:'dsa',title:'Data Structures & Algorithms',desc:'Arrays, linked lists, trees, graphs, Big O notation',status:'pending'},
+      {id:'ml',title:'Machine Learning',desc:'Supervised & unsupervised learning, scikit-learn, evaluation',status:'pending'},
+      {id:'dl',title:'Deep Learning',desc:'Neural networks, CNNs, PyTorch or TensorFlow',status:'pending'},
+      {id:'mlops',title:'MLOps & Deployment',desc:'Model serving, Docker, APIs, monitoring',status:'pending'},
+    ],
+    'Data Scientist':[
+      {id:'python',title:'Python & Pandas',desc:'Data wrangling, NumPy, Pandas, Jupyter',status:'pending'},
+      {id:'sql',title:'SQL & Databases',desc:'Queries, joins, aggregations, window functions',status:'pending'},
+      {id:'stats',title:'Statistics & Probability',desc:'Distributions, hypothesis testing, A/B testing',status:'pending'},
+      {id:'ml',title:'Machine Learning',desc:'Regression, classification, clustering, model evaluation',status:'pending'},
+      {id:'viz',title:'Data Visualization',desc:'Matplotlib, Seaborn, Plotly, dashboard tools',status:'pending'},
+    ],
+    'Product Designer':[
+      {id:'ux',title:'UX Foundations',desc:'Design thinking, user research, personas, journeys',status:'pending'},
+      {id:'figma',title:'Figma Proficiency',desc:'Components, auto-layout, prototyping, variables',status:'pending'},
+      {id:'ui',title:'UI Design Principles',desc:'Typography, color theory, spacing, accessibility',status:'pending'},
+      {id:'research',title:'User Research',desc:'Usability testing, interviews, synthesizing insights',status:'pending'},
+      {id:'systems',title:'Design Systems',desc:'Component libraries, tokens, documentation, handoff',status:'pending'},
+    ],
+    'Product Manager':[
+      {id:'strategy',title:'Product Strategy',desc:'Vision, north star metrics, market sizing, positioning',status:'pending'},
+      {id:'agile',title:'Agile & Execution',desc:'Scrum, sprints, backlog, prioritization frameworks',status:'pending'},
+      {id:'data',title:'Data-Driven Decisions',desc:'Analytics, funnels, cohorts, experimentation',status:'pending'},
+      {id:'stakeholder',title:'Stakeholder Management',desc:'Communication, alignment, roadmap presentation',status:'pending'},
+      {id:'launch',title:'Go-to-Market',desc:'Launch planning, GTM strategy, growth loops',status:'pending'},
+    ],
+  };
+  return maps[career]||maps['AI Engineer'];
+}
+
+/* ─── Roadmap render ─────────────────────── */
+function renderRoadmap(container,steps){
+  const wrap=document.createElement('div');wrap.className='rm-wrap';
+  steps.forEach((s,i)=>{
+    const item=document.createElement('div');item.className='step';item.id='step-'+s.id;
+    item.innerHTML=`
+      <div class="sline"></div>
+      <div class="sicon ${i===0?'active':'locked'}" id="icon-${s.id}">
+        ${i===0?'<i class="ti ti-pencil" style="font-size:13px"></i>':'<i class="ti ti-lock" style="font-size:12px"></i>'}
+      </div>
+      <div class="scontent">
+        <div class="sname">${s.title}</div>
+        <div class="sdesc">${s.desc}</div>
+        <div class="sstatus ${i===0?'as':'ls'}" id="stat-${s.id}">
+          ${i===0?'<i class="ti ti-circle-dot" style="font-size:11px"></i> Current step':'<i class="ti ti-lock" style="font-size:11px"></i> Locked'}
+        </div>
+        ${i===0?`<button class="cbtn" onclick="markComplete('${s.id}','${s.title}',${i})"><i class="ti ti-circle-check" style="font-size:12px"></i> Mark as Complete</button>`:''}
+      </div>`;
+    wrap.appendChild(item);
+  });
+  container.appendChild(wrap);scrollBot();
+}
+
+/* ─── Complete step ──────────────────────── */
+function markComplete(stepId,title,idx){
+  S.verifyStep={id:stepId,title,idx};
+  showThinking();
+  setTimeout(()=>{
+    hideThinking();
+    const r=document.createElement('div');r.className='row';
+    const av=document.createElement('div');av.className='av ai';av.textContent='V';
+    const b=document.createElement('div');b.className='bub ai';
+    r.appendChild(av);r.appendChild(b);chat.appendChild(r);
+    const p=document.createElement('p');
+    p.innerHTML=`Good work on <strong>${title}</strong>! Let's verify your understanding before marking it complete:`;
+    b.appendChild(p);
+    renderVerifyQuiz(b,stepId,title,idx);
+    scrollBot();
+  },850);
+}
+
+/* ─── Verification quiz questions ───────── */
+const VQS={
+  python:{q:'What will `print(type([1,2,3]))` output in Python?',opts:["<class 'list'>","<class 'tuple'>","<class 'array'>","TypeError"],ans:0},
+  dsa:{q:'What is the average time complexity of binary search?',opts:['O(n)','O(log n)','O(n log n)','O(1)'],ans:1},
+  ml:{q:'Which algorithm is best suited for binary classification?',opts:['Linear Regression','K-Means Clustering','Logistic Regression','PCA'],ans:2},
+  dl:{q:'What is the primary role of an activation function in a neural network?',opts:['Weight initialization','Introducing non-linearity','Normalizing inputs','Preventing overfitting'],ans:1},
+  mlops:{q:'What does Docker primarily help with in MLOps?',opts:['Training speed','Data preprocessing','Containerizing apps for consistent deployment','Model accuracy'],ans:2},
+  sql:{q:'Which SQL clause filters results after a GROUP BY?',opts:['WHERE','HAVING','ORDER BY','DISTINCT'],ans:1},
+  stats:{q:'In hypothesis testing, what does p < 0.05 typically indicate?',opts:['Strong positive correlation','The result is random','Reject the null hypothesis','Accept the null hypothesis'],ans:2},
+  viz:{q:'Which Python library is best suited for interactive web-based charts?',opts:['Matplotlib','Seaborn','Plotly','Pandas'],ans:2},
+  ux:{q:'What is the main goal of design thinking?',opts:['Writing clean code','Pixel-perfect visuals','Solving human-centered problems empathetically','Optimizing backend APIs'],ans:2},
+  figma:{q:'What is "Auto Layout" in Figma used for?',opts:['Adding images automatically','Responsive resizing of components','Generating color palettes','Exporting assets'],ans:1},
+  ui:{q:'What does WCAG 2.1 AA contrast ratio require for normal text?',opts:['2:1','3:1','4.5:1','7:1'],ans:2},
+  research:{q:'What is the primary goal of a usability test?',opts:['To sell the product','To observe how real users interact with a design','To benchmark competitors','To define brand identity'],ans:1},
+  systems:{q:'What are "design tokens" in a design system?',opts:['Reusable UI components','API authentication keys','Named, reusable design values like colors and spacing','Figma auto-layout properties'],ans:2},
+  strategy:{q:'What is a "North Star Metric"?',opts:['The number of engineers on a team','The one metric that best captures core product value','Monthly revenue','User acquisition cost'],ans:1},
+  agile:{q:'In Scrum, what is a "sprint retrospective"?',opts:['A demo for stakeholders','A team reflection on improving processes','Planning the next sprint backlog','A daily stand-up meeting'],ans:1},
+  data:{q:'What is an A/B test used for in product management?',opts:['Comparing two different products','Validating a UI design with designers','Measuring the impact of a single change between two variants','Analysing historical trends'],ans:2},
+  stakeholder:{q:'Which is a key skill in stakeholder management?',opts:['Coding speed','Saying yes to all requests','Active listening and clear communication','Writing test cases'],ans:2},
+  launch:{q:'What does GTM stand for in product launches?',opts:['Get To Market','Go-To-Market','Growth Target Metrics','Global Team Management'],ans:1},
+};
+
+function renderVerifyQuiz(container,stepId,title,idx){
+  const qd=VQS[stepId]||VQS['python'];
+  const b=document.createElement('div');b.className='vblock';
+  b.innerHTML=`
+    <div class="vtitle"><i class="ti ti-clipboard-check" style="font-size:14px;color:var(--accent2)"></i>Verify your knowledge</div>
+    <div class="vq">${qd.q}</div>
+    <div class="vopts">${qd.opts.map((o,i)=>`<button class="vopt" onclick="pickVerify(this,${i},${qd.ans},'${stepId}',${idx})">${o}</button>`).join('')}</div>
+    <div id="vres-${stepId}"></div>`;
+  container.appendChild(b);scrollBot();
+}
+
+function pickVerify(el,chosen,correct,stepId,idx){
+  el.closest('.vopts').querySelectorAll('.vopt').forEach(b=>b.style.pointerEvents='none');
+  const pass=chosen===correct;
+  el.className=pass?'vopt correct':'vopt wrong';
+  if(!pass)el.closest('.vopts').querySelectorAll('.vopt')[correct].className='vopt correct';
+
+  const res=el.closest('.vblock').querySelector('#vres-'+stepId);
+  if(pass){
+    res.innerHTML=`<div class="rbanner pass"><i class="ti ti-circle-check" style="font-size:16px;flex-shrink:0;margin-top:1px"></i><div><strong>Correct!</strong> ${S.verifyStep.title} verified. You're ready to practice with a real interviewer.<br><button class="abtn go" onclick="toInterview()"><i class="ti ti-microphone"></i> Start Interview →</button></div></div>`;
+    markStepDone(stepId,idx);
+  } else {
+    res.innerHTML=`<div class="rbanner fail"><i class="ti ti-circle-x" style="font-size:16px;flex-shrink:0;margin-top:1px"></i><div><strong>Not quite.</strong> Let's shore up your understanding with focused study first.<br><button class="abtn study" onclick="toStudy()"><i class="ti ti-book-2"></i> Go to Vocan Study →</button></div></div>`;
+  }
+  scrollBot();
+}
+
+function markStepDone(stepId,idx){
+  const icon=document.getElementById('icon-'+stepId);
+  if(icon){icon.className='sicon done';icon.innerHTML='<i class="ti ti-check" style="font-size:13px"></i>';}
+  const stat=document.getElementById('stat-'+stepId);
+  if(stat){stat.className='sstatus ds';stat.innerHTML='<i class="ti ti-circle-check" style="font-size:11px"></i> Completed';}
+  const stepEl=document.getElementById('step-'+stepId);
+  if(stepEl){const cb=stepEl.querySelector('.cbtn');if(cb)cb.remove();}
+
+  if(S.roadmap&&idx+1<S.roadmap.length){
+    const next=S.roadmap[idx+1];
+    const ni=document.getElementById('icon-'+next.id);
+    if(ni){ni.className='sicon active';ni.innerHTML='<i class="ti ti-pencil" style="font-size:13px"></i>';}
+    const ns=document.getElementById('stat-'+next.id);
+    if(ns){ns.className='sstatus as';ns.innerHTML='<i class="ti ti-circle-dot" style="font-size:11px"></i> Current step';}
+    const nEl=document.getElementById('step-'+next.id);
+    if(nEl){
+      const nc=nEl.querySelector('.scontent');
+      if(nc&&!nc.querySelector('.cbtn')){
+        const btn=document.createElement('button');
+        btn.className='cbtn';
+        btn.innerHTML=`<i class="ti ti-circle-check" style="font-size:12px"></i> Mark as Complete`;
+        btn.onclick=()=>markComplete(next.id,next.title,idx+1);
+        nc.appendChild(btn);
+      }
+    }
+  }
+}
+
+function toInterview(){
+  msgRow(`I'm ready — launching Vocan Interview for "${S.verifyStep.title}".`,'u');
+  showThinking();
+  setTimeout(()=>{
+    hideThinking();
+    msgRow(`<p>🎉 Excellent! Routing you to <strong>Vocan Interview</strong> for <em>${S.verifyStep.title}</em>.</p><p>The AI interviewer will ask you real technical questions and evaluate your <strong>communication, confidence, technical accuracy, and problem-solving</strong> in real time.</p><p style="margin-top:8px;font-size:13px;color:var(--text3)"><em>Vocan Interview is a separate app in the Vocan suite — this handoff is handled via the shared API contract.</em></p>`,'ai');
+  },900);
+}
+
+function toStudy(){
+  msgRow(`I need more help with "${S.verifyStep.title}" — taking me to Vocan Study.`,'u');
+  showThinking();
+  setTimeout(()=>{
+    hideThinking();
+    msgRow(`<p>No problem at all — everyone needs time to master new skills. 📚</p><p>Routing you to <strong>Vocan Study</strong> for <em>${S.verifyStep.title}</em>. The study assistant will identify your weak topics, explain them with examples and visuals, and give you a re-quiz to confirm you're ready.</p><p style="margin-top:8px;font-size:13px;color:var(--text3)"><em>Vocan Study is a separate app in the Vocan suite — this handoff is handled via the shared API contract.</em></p>`,'ai');
+  },900);
+}
+</script>
+</body>
+</html>
