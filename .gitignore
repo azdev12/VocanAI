@@ -18,3 +18,4 @@ npm\
 .eggs-info\
 .env
 firebase.json
+.git\
